@@ -26,6 +26,7 @@ export function ContactForm() {
         body: JSON.stringify({
           name: formData.get("name"),
           phone: formData.get("phone"),
+          email: formData.get("email"),
           message: formData.get("message"),
           consent: formData.get("consent") === "on",
         }),
@@ -75,6 +76,16 @@ export function ContactForm() {
             maxLength={24}
             placeholder="Telefon *"
             required
+          />
+        </label>
+        <label className="form-field">
+          <span className="visually-hidden">E-mail (opcjonalnie)</span>
+          <input
+            name="email"
+            type="email"
+            autoComplete="email"
+            maxLength={254}
+            placeholder="E-mail (opcjonalnie)"
           />
         </label>
         <label className="form-field form-field-full">

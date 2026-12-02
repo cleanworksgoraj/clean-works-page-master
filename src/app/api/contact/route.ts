@@ -5,6 +5,7 @@ export const runtime = "nodejs";
 type ContactSubmission = {
   name: string;
   phone: string;
+  email?: string;
   message: string;
   consent: boolean;
 };
@@ -16,16 +17,21 @@ function isContactSubmission(value: unknown): value is ContactSubmission {
   return (
     typeof submission.name === "string" &&
     typeof submission.phone === "string" &&
+    (submission.email === undefined || typeof submission.email === "string") &&
     typeof submission.message === "string" &&
     typeof submission.consent === "boolean"
   );
 }
 
 function invalidSubmission(submission: ContactSubmission) {
+  const email = submission.email?.trim() ?? "";
+
   return (
     submission.name.trim().length < 2 ||
     submission.name.length > 100 ||
     !/^[+\d\s().-]{6,24}$/.test(submission.phone.trim()) ||
+    email.length > 254 ||
+    (email.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
     submission.message.trim().length < 10 ||
     submission.message.length > 3000 ||
     !submission.consent
@@ -67,12 +73,14 @@ export async function POST(request: Request) {
     const { error } = await resend.emails.send({
       from: RESEND_FROM,
       to: CONTACT_TO,
+      replyTo: payload.email?.trim() || undefined,
       subject: "Nowe zapytanie ze strony CleanWorks",
       text: [
         "Nowe zapytanie z formularza na stronie CleanWorks",
         "",
         `Imię i nazwisko: ${payload.name.trim()}`,
         `Telefon: ${payload.phone.trim()}`,
+        `E-mail: ${payload.email?.trim() || "Nie podano"}`,
         "",
         "Wiadomość:",
         payload.message.trim(),

@@ -489,7 +489,8 @@ h3 { font-size: 20px; }
   .main-nav { order: 3; width: 100%; flex-wrap: wrap; justify-content: flex-start; gap: 9px 17px; padding: 0 0 12px; }
   .main-nav a { font-size: 13px; }
   .nav-dropdown-trigger { font-size: 13px; }
-  .nav-dropdown-menu { top: calc(100% + 9px); right: 0; left: auto; }
+  .nav-dropdown-menu { top: calc(100% + 9px); right: auto; left: 0; width: min(265px, calc(100vw - 36px)); max-height: calc(100dvh - 150px); overflow-y: auto; }
+  .nav-dropdown-menu-inner { overflow: visible; }
   .hero { display: flex; flex-direction: column; align-items: stretch; gap: 26px; padding-top: 36px; padding-bottom: 104px; }
   h1 { font-size: clamp(46px, 13vw, 65px); }
   h2 { font-size: clamp(37px, 10vw, 48px); }
