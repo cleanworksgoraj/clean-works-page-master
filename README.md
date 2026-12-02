@@ -133,7 +133,7 @@ Po połączeniu repozytorium kolejne zmiany wypchnięte do gałęzi produkcyjnej
 
 ## Konfiguracja formularza kontaktowego
 
-Wysyłka odbywa się przez API usługi [Resend](https://resend.com/), bez konfiguracji SMTP. Potrzebujesz konta Resend i klucza API. Aby wysyłać wiadomości na `cleanworks.goraj@gmail.com`, zweryfikuj własną domenę nadawcy w Resend i użyj adresu z tej domeny jako `RESEND_FROM`. Sam adres odbiorcy może pozostać adresem Gmail.
+Wysyłka odbywa się przez API usługi [Resend](https://resend.com/), bez konfiguracji SMTP. Potrzebujesz konta Resend i klucza API. Aby wysyłać wiadomości na `cleanworks.goraj@gmail.com`, zweryfikuj domenę nadawcy w Resend. Dla tej strony użyj subdomeny `mail.cleanworks.pl` oraz adresu `formularz@mail.cleanworks.pl` jako nadawcy. Sam adres odbiorcy może pozostać adresem Gmail.
 
 1. Skopiuj przykładowy plik ustawień:
 
@@ -141,15 +141,15 @@ Wysyłka odbywa się przez API usługi [Resend](https://resend.com/), bez konfig
 Copy-Item .env.example .env.local
 ```
 
-2. W panelu [Resend Domains](https://resend.com/domains) dodaj domenę, do której klient ma dostęp DNS. Najlepiej użyć osobnej subdomeny do wysyłki, np. `mail.twojadomena.pl`.
-3. Resend pokaże wymagane rekordy DNS (np. DKIM i SPF). Dodaj je dokładnie w panelu DNS domeny i poczekaj, aż Resend oznaczy domenę jako zweryfikowaną. Nie usuwaj ani nie zastępuj istniejących rekordów MX poczty klienta. Jeśli domena ma już rekord SPF, zaktualizuj go zgodnie z instrukcją dostawcy DNS — domena powinna mieć tylko jeden rekord SPF.
+2. W panelu [Resend Domains](https://resend.com/domains) dodaj domenę `mail.cleanworks.pl`.
+3. Resend pokaże wymagane rekordy DNS (np. DKIM i SPF). W panelu DNS nazwa.pl dodaj je dla `cleanworks.pl`, przepisując nazwy, typy i wartości dokładnie z Resend. Poczekaj, aż Resend oznaczy domenę jako zweryfikowaną. Nie usuwaj ani nie zastępuj istniejących rekordów MX poczty. Jeśli domena ma już rekord SPF, zaktualizuj go zgodnie z instrukcją dostawcy DNS — domena powinna mieć tylko jeden rekord SPF.
 4. W Resend utwórz klucz API. Nie udostępniaj go publicznie ani nie umieszczaj w kodzie.
 5. Ustaw wartości:
 
    | Zmienna | Wartość |
    | --- | --- |
    | `RESEND_API_KEY` | Klucz API utworzony w Resend; sekret. |
-   | `RESEND_FROM` | Nadawca z domeny zweryfikowanej w Resend, np. `CleanWorks <formularz@mail.twojadomena.pl>`. |
+   | `RESEND_FROM` | `formularz@mail.cleanworks.pl` — adres e-mail z domeny zweryfikowanej w Resend. Podaj sam adres, bez nazwy nadawcy ani nawiasów. |
    | `CONTACT_TO` | Adres odbiorczy; domyślnie `cleanworks.goraj@gmail.com`. |
 
    `.env.example` pokazuje format. Zastąp przykładowy klucz i domenę prawdziwymi danymi lokalnie w `.env.local`.
