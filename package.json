@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "next": "latest",
+    "next": "16.5.0",
     "react": "latest",
     "react-dom": "latest",
     "resend": "^6.34.1"
